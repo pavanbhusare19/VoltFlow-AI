@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltFlow AI | EV Support Dashboard</title>
+<style>
+:root{--bg:#081221;--panel:#111e31;--panel2:#16263d;--line:#263852;--text:#edf4ff;--muted:#91a4bf;--blue:#3985ff;--green:#20c997;--amber:#f5b942;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:#0b1728;border-right:1px solid var(--line);padding:26px 18px}.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--blue)}.tag{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:5px 0 34px}.nav-label{color:#7186a4;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;margin:22px 10px 9px}.nav a{display:block;color:#aebed3;text-decoration:none;padding:11px 12px;border-radius:9px;margin:4px 0}.nav a.active,.nav a:hover{background:#172b47;color:white}.nav a.active{border-left:3px solid var(--blue)}.side-foot{position:fixed;bottom:20px;color:#7186a4;font-size:12px}
+main{padding:30px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:13px}.title{font-size:27px;font-weight:750;margin:2px 0}.pill{border:1px solid #225a4e;color:#66e2b8;background:#10352f;padding:8px 12px;border-radius:20px;font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:30px;font-weight:750;margin:9px 0 4px}.delta{font-size:12px;color:var(--green)}.sub{font-size:12px;color:var(--muted)}.content{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}.section-title{font-size:16px;font-weight:700;margin:0 0 16px}.bars{display:flex;align-items:end;gap:13px;height:180px;padding:8px 8px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;text-align:center;color:var(--muted);font-size:11px}.bar{width:100%;max-width:42px;margin:0 auto 8px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4c96ff,#2460bd);min-height:8px}.legend{display:flex;gap:18px;color:var(--muted);font-size:12px;margin-top:15px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.status-list{display:grid;gap:17px}.status-row{display:flex;justify-content:space-between;align-items:center;color:#c6d3e5;font-size:13px}.track{height:7px;background:#24344b;border-radius:9px;margin-top:8px;overflow:hidden}.fill{height:100%;border-radius:9px}.table-card{margin-top:18px}.table-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}td{color:#d6e1f0}.badge{padding:4px 9px;border-radius:20px;font-size:11px}.high{background:#48232d;color:#ff9ba4}.medium{background:#453719;color:#ffd477}.low{background:#153c35;color:#79e5c2}.negative{color:#ff929c}.positive{color:#70e1b8}.footer-note{margin-top:17px;color:#7186a4;font-size:11px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{display:none}main{padding:22px 16px}.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.side-foot{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.title{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">⚡ VoltFlow <span>AI</span></div>
+  <div class="tag">EV SUPPORT AUTOMATION</div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav"><a class="active" href="#">▦ &nbsp; Overview</a><a href="#incidents">▤ &nbsp; Incidents</a><a href="#analytics">◷ &nbsp; Analytics</a><a href="#automation">⌘ &nbsp; Automation</a></nav>
+  <div class="nav-label">System</div>
+  <nav class="nav"><a href="#automation">◎ &nbsp; Workflow health</a></nav>
+  <div class="side-foot">VoltFlow AI · Project Demo</div>
+</aside>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">EV OPERATIONS / SUPPORT CENTER</div><div class="title">Operations Dashboard</div><div class="eyebrow">Monitor complaints, incidents and automated support activity.</div></div>
+    <div class="pill">● Workflow demo view</div>
+  </div>
+  <section class="grid">
+    <div class="card"><div class="metric-label">Total complaints</div><div class="metric">128</div><div class="delta">↑ 12% <span class="sub">vs previous period</span></div></div>
+    <div class="card"><div class="metric-label">High priority</div><div class="metric">24</div><div class="delta" style="color:var(--amber)">Needs attention</div></div>
+    <div class="card"><div class="metric-label">Resolved incidents</div><div class="metric">96</div><div class="delta">75% resolution rate</div></div>
+    <div class="card"><div class="metric-label">Workflow status</div><div class="metric">Active</div><div class="delta">Webhook responding · HTTP 200</div></div>
+  </section>
+  <section class="content" id="analytics">
+    <div class="card">
+      <h2 class="section-title">Complaint volume</h2>
+      <div class="bars">
+        <div class="bar-wrap"><div class="bar" style="height:48%"></div>Mon</div>
+        <div class="bar-wrap"><div class="bar" style="height:68%"></div>Tue</div>
+        <div class="bar-wrap"><div class="bar" style="height:55%"></div>Wed</div>
+        <div class="bar-wrap"><div class="bar" style="height:82%"></div>Thu</div>
+        <div class="bar-wrap"><div class="bar" style="height:63%"></div>Fri</div>
+        <div class="bar-wrap"><div class="bar" style="height:92%"></div>Sat</div>
+        <div class="bar-wrap"><div class="bar" style="height:72%"></div>Sun</div>
+      </div>
+      <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Complaints received</span><span>Last 7 days · Demo data</span></div>
+    </div>
+    <div class="card" id="automation">
+      <h2 class="section-title">Complaint categories</h2>
+      <div class="status-list">
+        <div><div class="status-row"><span>Billing</span><b>48%</b></div><div class="track"><div class="fill" style="width:48%;background:var(--blue)"></div></div></div>
+        <div><div class="status-row"><span>Charging failure</span><b>29%</b></div><div class="track"><div class="fill" style="width:29%;background:var(--green)"></div></div></div>
+        <div><div class="status-row"><span>Station availability</span><b>15%</b></div><div class="track"><div class="fill" style="width:15%;background:var(--amber)"></div></div></div>
+        <div><div class="status-row"><span>Other</span><b>8%</b></div><div class="track"><div class="fill" style="width:8%;background:#9b8cff"></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="card table-card" id="incidents">
+    <div class="table-head"><h2 class="section-title" style="margin:0">Recent incidents</h2><span class="sub">Illustrative demo records</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Incident ID</th><th>Station</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>INC-1798556023282</td><td>BLR-EV-101</td><td>Billing</td><td><span class="badge high">High</span></td><td class="negative">Negative</td><td>Open</td></tr>
+        <tr><td>INC-1798556023283</td><td>BLR-EV-104</td><td>Charging failure</td><td><span class="badge high">High</span></td><td class="negative">Negative</td><td>In progress</td></tr>
+        <tr><td>INC-1798556023284</td><td>BLR-EV-108</td><td>Station availability</td><td><span class="badge medium">Medium</span></td><td>Neutral</td><td>Open</td></tr>
+        <tr><td>INC-1798556023285</td><td>BLR-EV-102</td><td>Billing</td><td><span class="badge low">Low</span></td><td class="positive">Positive</td><td>Resolved</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <div class="footer-note">Note: Dashboard metrics and sample incident rows are illustrative demo data, not live Google Sheets records. Workflow health reflects the separately tested n8n webhook.</div>
+</main>
+</div>
+</body>
+</html>
